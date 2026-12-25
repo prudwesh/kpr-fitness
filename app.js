@@ -2152,7 +2152,7 @@
 
   render();
   KPR.init({
-    appVersion: "1.11.0",
+    appVersion: "1.11.1",
     appId: "fitness",
     appName: "KPR Fitness",
     reportButton: false,

@@ -1,0 +1,13 @@
+{
+  // AWS Amplify settings for KPR Fitness: production is the live site (branch main),
+  // preview its test site (branch test). It is only pages: the sign-in, the database
+  // and the helpers are KPR Apps' (prudwesh/kprapps, server/). The variable
+  // KPR_HOME_URL says which KPR Apps: the live one or its test site.
+  "name": "kpr-fitness",
+  "deploy": {
+    "install": "node --version",
+    "build": "node tools/build-site.mjs --app .",
+    "output_directory": "dist"
+  },
+  "env": { "production": {}, "preview": {} }
+}
