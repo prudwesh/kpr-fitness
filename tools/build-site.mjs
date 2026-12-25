@@ -31,6 +31,17 @@ for (const top of fs.readdirSync(from)) {
   fs.cpSync(path.join(from, top), path.join(out, top), { recursive: true, filter: (f) => !NOT.test(path.basename(f)) });
 }
 
+// KPR Apps' own test site sends people to the other apps' test sites, not the live
+// ones. The page itself tells which site it is on, by its address.
+if (isHome) {
+  const { home: site, links } = JSON.parse(fs.readFileSync(path.join(repo, "server/site.json"), "utf8")).test;
+  const f = path.join(out, "shared/kpr-apps.js"), core = path.join(out, "core/kpr-core.js"), NOTES = "https://notes.kprapps.online";
+  fs.writeFileSync(f, `if (location.origin === ${JSON.stringify(site)}) window.KPR_TEST_LINKS = ${JSON.stringify(links)};\n` + fs.readFileSync(f, "utf8"));
+  const was = fs.readFileSync(core, "utf8"), line = `const NOTES_URL = "${NOTES}/";`;
+  if (!was.includes(line)) throw new Error("core/kpr-core.js: NOTES_URL moved");
+  fs.writeFileSync(core, was.replace(line, `const NOTES_URL = new URL(HERE).origin === ${JSON.stringify(site)} ? "${links[NOTES]}/" : "${NOTES}/";`));
+}
+
 const found = { firebase: 0, functions: 0 };
 const all = fs.readdirSync(out, { recursive: true }).map((f) => path.join(out, f)).filter((f) => fs.statSync(f).isFile());
 // A page's ?v= links get a stamp of what the files hold, so a new build is seen at once.

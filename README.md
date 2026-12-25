@@ -1,7 +1,7 @@
 # KPR Fitness
 
 Every exercise with how-to steps, workout logging, routines, records and
-progress. Served at **https://fitness.kprapps.online/** by GitHub Pages
+progress. Served at **https://fitness.kprapps.online/** by AWS Amplify
 (`CNAME`). One of the KPR apps: sign-in, access, the header, account menu,
 theme and Report issue all come from kpr-core (`core.kprapps.online`), the
 same as every other KPR app.
@@ -40,7 +40,7 @@ same as every other KPR app.
 
 ## Data and security
 
-Everything is in the shared KPR Firebase project (`kpr-finance-app`), in
+Everything is in KPR Apps' database, in
 Firestore `users/{uid}/fitness/*`, one document per workout, routine,
 custom exercise or body entry, plus `settings` and `active` (the workout in
 progress). Weights are kept in kg, distances in km, times in seconds.
@@ -53,16 +53,9 @@ app's `access` set to `all`). Every field is checked. kprapps'
 
 ## Setting up the site (once)
 
-1. Repo → **Settings → Pages**: deploy from `main`, `/` (root). The custom
-   domain is `fitness.kprapps.online` (from `CNAME`); tick **Enforce HTTPS**
-   once the certificate is ready.
-2. DNS for `kprapps.online`: a **CNAME** record `fitness` →
-   `prudwesh.github.io`.
-3. Firebase console → `kpr-finance-app` → **Authentication → Settings →
-   Authorized domains**: add `fitness.kprapps.online`.
-4. The hub's tile already points here (kprapps `shared/kpr-apps.js`), and
-   `kprapps.online/fitness/` redirects here. Give people access in the hub's
-   Admin page (Fitness).
+On AWS Amplify: `main` is the live site, `test` is
+https://preview-fltk--kpr-fitness.amplify.app. Sign-in and data are KPR Apps' (prudwesh/kprapps,
+`server/`); `tools/build-site.mjs` points the pages there.
 
 ## Local preview
 
